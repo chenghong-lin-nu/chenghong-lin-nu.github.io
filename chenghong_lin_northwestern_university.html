@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chenghong Lin — Northwestern University</title>
+  <meta name="description" content="Chenghong Lin — Ph.D. Student in Computer Science at Northwestern University. Former Google Intern (Observability Troubleshooting & Vids AI). Research in AI Agents, Multimodal AI, and Learning Analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#18181B',
+            plum: {
+              50: '#F5F2FA',
+              100: '#EAE3F5',
+              200: '#D6C7EB',
+              500: '#6D4AFF',
+              700: '#4E2A84',
+              800: '#3D2069',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF9F6;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    html.dark body {
+      background-color: #0E1015;
+      color: #E4E4E7;
+    }
+    .mondrian-bar {
+      display: grid;
+      grid-template-columns: 3.5fr 1.2fr 2fr 0.8fr 1.5fr;
+      height: 4px;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 9999px;
+      opacity: 0.85;
+    }
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html.dark .glass-nav {
+      background: rgba(14, 16, 21, 0.82);
+    }
+    .pub-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pub-card:hover {
+      transform: translateY(-1px);
+    }
+    .toast-enter {
+      animation: toastSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    pre::-webkit-scrollbar {
+      height: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen transition-colors duration-200 selection:bg-plum-200 selection:text-plum-800 dark:selection:bg-plum-700/60 dark:selection:text-white">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-stone-200/80 dark:border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-7 h-7 rounded-lg bg-plum-700 dark:bg-plum-500 text-white font-serif font-semibold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">CL</span>
+        <span class="font-serif font-medium text-lg tracking-tight text-zinc-900 dark:text-zinc-100">Chenghong Lin</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#about" class="hover:text-plum-700 dark:hover:text-plum-200 transition-colors" data-i18n="nav_about">About</a>
+        <a href="#news" class="hover:text-plum-700 dark:hover:text-plum-200 transition-colors" data-i18n="nav_news">News</a>
+        <a href="#experience" class="hover:text-plum-700 dark:hover:text-plum-200 transition-colors" data-i18n="nav_exp">Experience</a>
+        <a href="#publications" class="hover:text-plum-700 dark:hover:text-plum-200 transition-colors" data-i18n="nav_pubs">Publications</a>
+        <a href="#honors" class="hover:text-plum-700 dark:hover:text-plum-200 transition-colors" data-i18n="nav_honors">Honors</a>
+        <a href="#beyond" class="hover:text-plum-700 dark:hover:text-plum-200 transition-colors" data-i18n="nav_beyond">Beyond</a>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2">
+        <button id="langToggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:border-plum-700/50 dark:hover:border-plum-500/50 transition-colors" aria-label="Switch language">
+          中文
+        </button>
+        <button id="themeToggle" type="button" class="p-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300 hover:border-plum-700/50 dark:hover:border-plum-500/50 transition-colors" aria-label="Toggle dark mode">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 text-zinc-700 dark:text-zinc-300" aria-label="Open menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-stone-200/80 dark:border-zinc-800/80 bg-paper dark:bg-[#0E1015] px-5 py-3">
+      <div class="flex flex-col gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <a href="#about" class="py-1.5 hover:text-plum-700 dark:hover:text-plum-200 mobile-nav-link" data-i18n="nav_about">About</a>
+        <a href="#news" class="py-1.5 hover:text-plum-700 dark:hover:text-plum-200 mobile-nav-link" data-i18n="nav_news">News</a>
+        <a href="#experience" class="py-1.5 hover:text-plum-700 dark:hover:text-plum-200 mobile-nav-link" data-i18n="nav_exp">Experience</a>
+        <a href="#publications" class="py-1.5 hover:text-plum-700 dark:hover:text-plum-200 mobile-nav-link" data-i18n="nav_pubs">Publications</a>
+        <a href="#honors" class="py-1.5 hover:text-plum-700 dark:hover:text-plum-200 mobile-nav-link" data-i18n="nav_honors">Honors</a>
+        <a href="#beyond" class="py-1.5 hover:text-plum-700 dark:hover:text-plum-200 mobile-nav-link" data-i18n="nav_beyond">Beyond</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-20 space-y-16 sm:space-y-20">
+
+    <!-- Hero / Profile Section -->
+    <section id="about" class="scroll-mt-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+        <!-- Left: Avatar & Quick Identity Card -->
+        <div class="md:col-span-3 flex flex-col items-center md:items-start">
+          <div class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border border-stone-200/90 dark:border-zinc-800 shadow-sm bg-stone-100 dark:bg-zinc-900">
+            <img
+              id="avatarImg"
+              src="https://avatars.githubusercontent.com/u/16880879?v=4"
+              alt="Chenghong Lin portrait"
+              class="w-full h-full object-cover"
+            />
+            <div id="avatarFallback" class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-plum-700 to-indigo-900 text-white font-serif text-4xl font-medium">
+              CL
+            </div>
+          </div>
+
+          <!-- Subtle Mondrian Accent -->
+          <div class="mondrian-bar mt-4 max-w-[11rem]" aria-hidden="true">
+            <div class="bg-plum-700 dark:bg-plum-500"></div>
+            <div class="bg-amber-400/90"></div>
+            <div class="bg-stone-300 dark:bg-zinc-700"></div>
+            <div class="bg-rose-500/80"></div>
+            <div class="bg-teal-600/80"></div>
+          </div>
+
+          <div class="mt-4 text-center md:text-left space-y-1">
+            <p class="text-xs font-mono uppercase tracking-wider text-plum-700 dark:text-plum-200" data-i18n="hero_role">Ph.D. Student · CS</p>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400" data-i18n="hero_inst">Northwestern University</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-500 flex items-center justify-center md:justify-start gap-1">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              <span>Evanston, IL, USA</span>
+            </p>
+          </div>
+
+          <!-- Quick Profile Links -->
+          <div class="mt-5 flex flex-wrap justify-center md:justify-start gap-2">
+            <button id="copyEmailBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-plum-700 dark:hover:border-plum-500 hover:text-plum-700 dark:hover:text-plum-200 transition-colors" title="Copy email address">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              <span data-i18n="link_email">Email</span>
+            </button>
+            <a href="https://scholar.google.com/citations?user=5hP0BRsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-plum-700 dark:hover:border-plum-500 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+              <span>Scholar</span>
+            </a>
+            <a href="https://github.com/chenghong-lin-nu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-plum-700 dark:hover:border-plum-500 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://orcid.org/0009-0005-4359-4405" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-plum-700 dark:hover:border-plum-500 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">
+              <i data-lucide="id-card" class="w-3.5 h-3.5"></i>
+              <span>ORCID</span>
+            </a>
+            <a href="https://medium.com/@chenghonglin2020" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-plum-700 dark:hover:border-plum-500 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Medium</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Credential-Forward Bio (Hanrong Zhang style) & Research Pillars -->
+        <div class="md:col-span-9 space-y-5">
+          <div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-zinc-900 dark:text-zinc-50">
+              Chenghong Lin
+            </h1>
+            <p class="mt-2 font-serif italic text-base sm:text-lg text-zinc-600 dark:text-zinc-400" data-i18n="hero_tagline">
+              Self-improving AI agents, multimodal reasoning, and human-centered intelligent systems.
+            </p>
+          </div>
+
+          <div class="space-y-3.5 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <p data-i18n="bio_p1">
+              I am a Ph.D. student in Computer Science (<strong>Walter P. Murphy Fellow</strong>) at the
+              <a href="https://www.mccormick.northwestern.edu/computer-science/people/phd-students/l-r.html" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">McCormick School of Engineering, Northwestern University</a>,
+              advised by <a href="https://tiilt.northwestern.edu/people/marcelo-worsley/" target="_blank" rel="noopener noreferrer" class="font-medium underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">Prof. Marcelo Worsley</a> in the <a href="https://tiilt.northwestern.edu/" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">tiilt Lab</a>.
+              Previously, I was a Research &amp; Engineering Intern on the <strong>Google Observability Troubleshooting Team</strong> (Summer 2026) and a Software Engineering Intern on the <strong>Google Vids AI Team</strong> (Summer 2025). I received my M.S. in Computer Science from Northwestern University and my undergraduate degree from Zhejiang Normal University (<strong>Academic Excellence Award</strong>, <strong>CCPC Third Prize</strong>).
+            </p>
+            <p data-i18n="bio_p2">
+              My research focuses on <strong>AI Agents</strong>, <strong>Multimodal AI</strong>, <strong>Learning Analytics</strong>, and <strong>Human Well-being Technology</strong>—bridging computer science and cognitive science to build self-improving, human-centered systems. I have published at venues including <strong>ICMI</strong>, <strong>AIED</strong>, <strong>AAAI</strong>, and <strong>IEEE BSN</strong>.
+            </p>
+          </div>
+
+          <!-- Notion-inspired Research & Social Impact Block -->
+          <div class="rounded-xl border border-stone-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-plum-700 dark:text-plum-200">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+                <p class="text-xs font-mono uppercase tracking-wider" data-i18n="research_focus_label">Research &amp; Social Impact</p>
+              </div>
+              <span class="text-[11px] font-mono text-zinc-400 dark:text-zinc-500" data-i18n="impact_sub">AI × Society</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs leading-relaxed">
+              <div class="rounded-lg bg-stone-50/90 dark:bg-zinc-800/50 border border-stone-200/70 dark:border-zinc-800 p-3 space-y-1">
+                <p class="font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="impact1_title">Inclusive Learning</p>
+                <p class="text-zinc-600 dark:text-zinc-400" data-i18n="impact1_desc">Building AI-augmented analytics dashboards (<a href="https://tiilt.northwestern.edu/projects/blinc/" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-2 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">BLINC</a>) deployed in university and K-12 classrooms to foster equitable collaboration literacy.</p>
+              </div>
+              <div class="rounded-lg bg-stone-50/90 dark:bg-zinc-800/50 border border-stone-200/70 dark:border-zinc-800 p-3 space-y-1">
+                <p class="font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="impact2_title">Human-Aligned Affect</p>
+                <p class="text-zinc-600 dark:text-zinc-400" data-i18n="impact2_desc">Building multi-agent systems that recognize suppressed emotion and affective nuance in human-AI interaction.</p>
+              </div>
+              <div class="rounded-lg bg-stone-50/90 dark:bg-zinc-800/50 border border-stone-200/70 dark:border-zinc-800 p-3 space-y-1">
+                <p class="font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="impact3_title">Preventive Well-being</p>
+                <p class="text-zinc-600 dark:text-zinc-400" data-i18n="impact3_desc">Translating wearable sensing and knowledge graphs (GULP-KG) into accessible tools for everyday health.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <button type="button" data-jump-topic="AI Agents" class="topic-jump px-2.5 py-1 rounded-md text-xs font-medium bg-plum-50 dark:bg-plum-700/20 text-plum-800 dark:text-plum-200 hover:bg-plum-100 dark:hover:bg-plum-700/40 transition-colors">AI Agents</button>
+              <button type="button" data-jump-topic="Multimodal AI" class="topic-jump px-2.5 py-1 rounded-md text-xs font-medium bg-amber-50 dark:bg-amber-900/25 text-amber-900 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">Multimodal AI</button>
+              <button type="button" data-jump-topic="Learning Analytics" class="topic-jump px-2.5 py-1 rounded-md text-xs font-medium bg-teal-50 dark:bg-teal-900/25 text-teal-900 dark:text-teal-200 hover:bg-teal-100 dark:hover:bg-teal-900/40 transition-colors">Learning Analytics</button>
+              <button type="button" data-jump-topic="Health & Wearables" class="topic-jump px-2.5 py-1 rounded-md text-xs font-medium bg-rose-50 dark:bg-rose-900/25 text-rose-900 dark:text-rose-200 hover:bg-rose-100 dark:hover:bg-rose-900/40 transition-colors">Health &amp; Wearables</button>
+            </div>
+          </div>
+
+          <!-- Compact Education Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="rounded-xl border border-stone-200/70 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-900/40 px-3.5 py-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="edu_phd_title">Ph.D. in CS</span>
+                <span class="text-[11px] font-mono text-zinc-500 whitespace-nowrap shrink-0">2020 – Now</span>
+              </div>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5" data-i18n="edu_phd_sub">Northwestern University</p>
+            </div>
+            <div class="rounded-xl border border-stone-200/70 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-900/40 px-3.5 py-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="edu_ms_title">M.S. in CS</span>
+                <span class="text-[11px] font-mono text-zinc-500 whitespace-nowrap shrink-0">2020</span>
+              </div>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5" data-i18n="edu_ms_sub">Northwestern University</p>
+            </div>
+            <div class="rounded-xl border border-stone-200/70 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-900/40 px-3.5 py-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="edu_bs_title">B.S.</span>
+                <span class="text-[11px] font-mono text-zinc-500 whitespace-nowrap shrink-0">2014 – 2018</span>
+              </div>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5" data-i18n="edu_bs_sub">Zhejiang Normal Univ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="scroll-mt-24 space-y-5">
+      <div class="flex items-baseline justify-between border-b border-stone-200/80 dark:border-zinc-800 pb-3">
+        <h2 class="font-serif text-2xl font-medium text-zinc-900 dark:text-zinc-100" data-i18n="section_news">News</h2>
+        <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="news_sub">Recent Milestones</span>
+      </div>
+
+      <ol id="newsList" class="space-y-3.5 text-sm"></ol>
+    </section>
+
+    <!-- Industry & Research Experience Section -->
+    <section id="experience" class="scroll-mt-24 space-y-6">
+      <div class="flex items-baseline justify-between border-b border-stone-200/80 dark:border-zinc-800 pb-3">
+        <h2 class="font-serif text-2xl font-medium text-zinc-900 dark:text-zinc-100" data-i18n="section_exp">Industry Experience</h2>
+        <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="exp_sub">Internships</span>
+      </div>
+
+      <div id="experienceList" class="space-y-4"></div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-stone-200/80 dark:border-zinc-800 pb-3">
+        <div class="flex items-baseline gap-3">
+          <h2 class="font-serif text-2xl font-medium text-zinc-900 dark:text-zinc-100" data-i18n="section_pubs">Selected Publications</h2>
+          <span id="pubCountBadge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-stone-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">4</span>
+        </div>
+        <a href="https://scholar.google.com/citations?user=5hP0BRsAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-plum-700 dark:text-plum-200 hover:underline inline-flex items-center gap-1">
+          <span data-i18n="view_scholar">Full list on Google Scholar</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="topicFilters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter publications by topic"></div>
+
+        <div class="flex items-center gap-2">
+          <button id="firstAuthorToggle" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-plum-700/60 transition-colors shrink-0" aria-pressed="false" data-i18n="filter_first_author">
+            First Author
+          </button>
+          <div class="relative flex-1 sm:w-48">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="pubSearchInput"
+              type="text"
+              placeholder="Search papers..."
+              class="w-full pl-8 pr-3 py-1.5 rounded-lg text-xs border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-plum-700/30 dark:focus:ring-plum-500/40"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Publications List -->
+      <div id="pubList" class="space-y-4"></div>
+    </section>
+
+    <!-- Honors, Teaching & Service Section -->
+    <section id="honors" class="scroll-mt-24 space-y-6">
+      <div class="flex items-baseline justify-between border-b border-stone-200/80 dark:border-zinc-800 pb-3">
+        <h2 class="font-serif text-2xl font-medium text-zinc-900 dark:text-zinc-100" data-i18n="section_honors">Honors, Teaching &amp; Service</h2>
+        <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="honors_sub">Awards &amp; Leadership</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Honors & Awards Card -->
+        <div class="rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white/75 dark:bg-zinc-900/55 p-6 space-y-4">
+          <div class="flex items-center gap-2.5 text-plum-700 dark:text-plum-200">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="honors_title">Honors &amp; Awards</h3>
+          </div>
+          <ul id="honorsList" class="space-y-3 text-xs sm:text-[13px] leading-relaxed"></ul>
+        </div>
+
+        <!-- Teaching, Leadership & Service Card -->
+        <div class="rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white/75 dark:bg-zinc-900/55 p-6 space-y-4">
+          <div class="flex items-center gap-2.5 text-plum-700 dark:text-plum-200">
+            <i data-lucide="presentation" class="w-4 h-4"></i>
+            <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="service_title">Teaching, Leadership &amp; Service</h3>
+          </div>
+          <ul id="serviceList" class="space-y-3.5 text-xs sm:text-[13px] leading-relaxed"></ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Beyond Research Section -->
+    <section id="beyond" class="scroll-mt-24 space-y-6">
+      <div class="flex items-baseline justify-between border-b border-stone-200/80 dark:border-zinc-800 pb-3">
+        <h2 class="font-serif text-2xl font-medium text-zinc-900 dark:text-zinc-100" data-i18n="section_beyond">Beyond Research</h2>
+        <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400" data-i18n="beyond_sub">Life &amp; Reflections</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Reading & Writing Card -->
+        <div class="rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white/75 dark:bg-zinc-900/55 p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5 text-plum-700 dark:text-plum-200">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="beyond_reading_title">Reading &amp; Writing</h3>
+            </div>
+            <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400" data-i18n="beyond_reading_body">
+              I enjoy reading across cognitive science, technology, and humanities, and sharing my book reflections and essays on Medium.
+            </p>
+          </div>
+          <a href="https://medium.com/@chenghonglin2020" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-plum-700 dark:text-plum-200 hover:underline w-fit">
+            <span data-i18n="beyond_medium_cta">Read my notes on Medium</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Nature & Explorations Card (Ready to expand with stories/photos) -->
+        <div class="rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white/75 dark:bg-zinc-900/55 p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 text-plum-700 dark:text-plum-200">
+                <i data-lucide="trees" class="w-4 h-4"></i>
+                <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100" data-i18n="beyond_nature_title">Nature &amp; Explorations</h3>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-stone-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400" data-i18n="beyond_soon_tag">Ongoing</span>
+            </div>
+            <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400" data-i18n="beyond_nature_body">
+              Outside of the lab, I love spending time in nature and exploring new places. More stories, photos, and personal notes will be added here over time.
+            </p>
+          </div>
+          <p class="text-xs font-mono text-zinc-400 dark:text-zinc-500" data-i18n="beyond_hint">Evanston · Pittsburgh · Sunnyvale</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200/80 dark:border-zinc-800/80 py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p>© 2026 Chenghong Lin · Northwestern University</p>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:text-plum-700 dark:hover:text-plum-200 transition-colors inline-flex items-center gap-1">
+          <span data-i18n="back_top">Back to top</span>
+          <i data-lucide="arrow-up" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg flex items-center gap-2">
+    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <script>
+    (function () {
+      const EMAIL = 'chenghonglin@u.northwestern.edu';
+
+      const GOOGLE_G_SVG = `<svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.26A7.22 7.22 0 0 1 4.9 12c0-.78.14-1.54.38-2.26V6.63H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.63l3.99 3.11C6.23 6.88 8.88 4.77 12 4.77z"/></svg>`;
+
+      const I18N = {
+        en: {
+          nav_about: 'About',
+          nav_news: 'News',
+          nav_exp: 'Experience',
+          nav_pubs: 'Publications',
+          nav_honors: 'Honors',
+          nav_beyond: 'Beyond',
+          btn_deploy: 'Deploy',
+          btn_deploy_full: 'Deploy to GitHub Pages',
+          hero_role: 'Ph.D. Student · CS',
+          hero_inst: 'Northwestern University',
+          hero_advisor: '<a href="https://tiilt.northwestern.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-plum-700 dark:hover:text-plum-200 underline decoration-stone-300 dark:decoration-zinc-700 underline-offset-2">tiilt Lab</a> · Advisor: <a href="https://tiilt.northwestern.edu/people/marcelo-worsley/" target="_blank" rel="noopener noreferrer" class="hover:text-plum-700 dark:hover:text-plum-200 underline decoration-stone-300 dark:decoration-zinc-700 underline-offset-2">Marcelo Worsley</a>',
+          link_email: 'Email',
+          hero_tagline: 'Human-centered AI agents, multimodal reasoning, and socially impactful technologies for learning and well-being.',
+          bio_p1: 'I am a Ph.D. student in Computer Science (<strong>Walter P. Murphy Fellow</strong>) at the <a href="https://www.mccormick.northwestern.edu/computer-science/people/phd-students/l-r.html" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">McCormick School of Engineering, Northwestern University</a>, advised by <a href="https://tiilt.northwestern.edu/people/marcelo-worsley/" target="_blank" rel="noopener noreferrer" class="font-medium underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">Prof. Marcelo Worsley</a> in the <a href="https://tiilt.northwestern.edu/" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">tiilt Lab</a>. Previously, I was a Research &amp; Engineering Intern on the <strong>Google Observability Troubleshooting Team</strong> (Summer 2026) and a Software Engineering Intern on the <strong>Google Vids AI Team</strong> (Summer 2025). I received my M.S. in Computer Science from Northwestern University and my undergraduate degree from Zhejiang Normal University (<strong>Academic Excellence Award</strong>, <strong>CCPC Third Prize</strong>).',
+          bio_p2: 'My research bridges <strong>AI Agents</strong>, <strong>Multimodal AI</strong>, and <strong>Social &amp; Cognitive Science</strong> to understand how AI systems affect human collaboration, emotional expression, and everyday health—and to design equitable, socially beneficial technologies in response. I have published at venues including <strong>ICMI</strong>, <strong>AIED</strong>, <strong>AAAI</strong>, and <strong>IEEE BSN</strong>.',
+          research_focus_label: 'Research &amp; Social Impact',
+          impact_sub: 'AI × Society',
+          impact1_title: 'Inclusive Learning',
+          impact1_desc: 'Building AI-augmented analytics dashboards (<a href="https://tiilt.northwestern.edu/projects/blinc/" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-2 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">BLINC</a>) deployed in university and K-12 classrooms to foster equitable collaboration literacy.',
+          impact2_title: 'Human-Aligned Affect',
+          impact2_desc: 'Building multi-agent systems that recognize suppressed emotion and affective nuance in human-AI interaction.',
+          impact3_title: 'Preventive Well-being',
+          impact3_desc: 'Translating wearable sensing and knowledge graphs (GULP-KG) into accessible tools for everyday health.',
+          edu_phd_title: 'Ph.D. in CS',
+          edu_phd_sub: 'Northwestern University',
+          edu_ms_title: 'M.S. in CS',
+          edu_ms_sub: 'Northwestern University',
+          edu_bs_title: 'B.S.',
+          edu_bs_sub: 'Zhejiang Normal Univ.',
+          section_news: 'News',
+          news_sub: 'Recent Milestones',
+          section_exp: 'Industry Experience',
+          exp_sub: 'Internships',
+          section_pubs: 'Selected Publications',
+          view_scholar: 'Full list on Google Scholar',
+          filter_first_author: 'First Author',
+          search_placeholder: 'Search papers...',
+          section_projects: 'Open-Source & Projects',
+          view_github: '28 repositories on GitHub',
+          section_honors: 'Honors, Teaching & Service',
+          honors_sub: 'Awards & Leadership',
+          honors_title: 'Honors & Awards',
+          service_title: 'Teaching, Leadership & Service',
+          section_beyond: 'Beyond Research',
+          beyond_sub: 'Life & Reflections',
+          beyond_reading_title: 'Reading & Writing',
+          beyond_reading_body: 'I enjoy reading across cognitive science, technology, and humanities, and sharing my book reflections and essays on Medium.',
+          beyond_medium_cta: 'Read my notes on Medium',
+          beyond_nature_title: 'Nature & Explorations',
+          beyond_soon_tag: 'Ongoing',
+          beyond_nature_body: 'Outside of the lab, I love spending time in nature and exploring new places. More stories, photos, and personal notes will be added here over time.',
+          beyond_hint: 'Evanston · Pittsburgh · Sunnyvale',
+          footer_deploy: 'GitHub Pages Deploy Guide',
+          back_top: 'Back to top',
+          modal_title: 'Deploy to chenghong-lin-nu.github.io',
+          modal_sub: 'Single-file static site — zero build tools required.',
+          modal_step1: 'Create a public repository named <code class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-mono text-xs">chenghong-lin-nu.github.io</code> on GitHub.',
+          modal_step2: 'Click <strong>Download index.html</strong> below and upload it to the root of that repository (or push via Git).',
+          modal_step3: 'Open <strong>Settings → Pages</strong>, set source to <code class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-mono text-xs">main / (root)</code>, and your site will go live in ~1 minute.',
+          btn_download_html: 'Download index.html',
+          btn_close: 'Close',
+          all_topics: 'All',
+          no_pubs: 'No publications match your current filter.',
+          reset_filters: 'Reset filters',
+          copy_bibtex: 'Copy BibTeX',
+          email_copied: 'Email copied: ' + EMAIL,
+          bibtex_copied: 'BibTeX copied to clipboard',
+          downloaded_msg: 'Downloaded index.html — ready for GitHub Pages!',
+          lang_btn: '中文',
+        },
+        zh: {
+          nav_about: '关于我',
+          nav_news: '动态',
+          nav_exp: '实习经历',
+          nav_pubs: '学术发表',
+          nav_honors: '荣誉与服务',
+          nav_beyond: '研究之外',
+          btn_deploy: '部署指南',
+          btn_deploy_full: '部署到 GitHub Pages',
+          hero_role: '计算机科学 · 博士生',
+          hero_inst: '西北大学 (Northwestern University)',
+          hero_advisor: '<a href="https://tiilt.northwestern.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-plum-700 dark:hover:text-plum-200 underline decoration-stone-300 dark:decoration-zinc-700 underline-offset-2">tiilt Lab</a> · 导师：<a href="https://tiilt.northwestern.edu/people/marcelo-worsley/" target="_blank" rel="noopener noreferrer" class="hover:text-plum-700 dark:hover:text-plum-200 underline decoration-stone-300 dark:decoration-zinc-700 underline-offset-2">Marcelo Worsley</a>',
+          link_email: '邮箱',
+          hero_tagline: '致力于以人为本的 AI 智能体、多模态推理与面向教育公平、协作素养及人类福祉的社会影响力研究。',
+          bio_p1: '我是美国<a href="https://www.mccormick.northwestern.edu/computer-science/people/phd-students/l-r.html" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">西北大学 McCormick 工程学院</a>计算机科学系博士生（获 <strong>Walter P. Murphy Fellowship</strong>），师从 <a href="https://tiilt.northwestern.edu/people/marcelo-worsley/" target="_blank" rel="noopener noreferrer" class="font-medium underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">Marcelo Worsley 教授</a>（<a href="https://tiilt.northwestern.edu/" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-4 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">tiilt Lab</a>）。此前曾在 <strong>Google Observability Troubleshooting 团队</strong>担任研究与工程实习生（2026 暑期），并在 <strong>Google Vids AI 团队</strong>担任软件工程实习生（2025 暑期）。我硕士毕业于西北大学计算机科学系，本科毕业于浙江师范大学（获<strong>学业优秀奖</strong>与 <strong>CCPC 铜奖</strong>）。',
+          bio_p2: '我的研究融合 <strong>AI 智能体</strong>、<strong>多模态 AI</strong> 与<strong>社会及认知科学</strong>，探索 AI 系统如何影响群体协作、情感表达与日常健康行为，并以此设计更具包容性与社会正向价值的智能技术，论文发表于 <strong>ICMI</strong>、<strong>AIED</strong>、<strong>AAAI</strong> 及 <strong>IEEE BSN</strong> 等国际会议与出版物。',
+          research_focus_label: '研究方向与社会影响力',
+          impact_sub: 'AI × Society',
+          impact1_title: '包容性学习与公平',
+          impact1_desc: '研发面向高校与 K-12 课堂部署的 AI 增强型分析仪表盘（<a href="https://tiilt.northwestern.edu/projects/blinc/" target="_blank" rel="noopener noreferrer" class="underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-2 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">BLINC</a>），助力多元群体提升公平协作素养。',
+          impact2_title: '人本情感对齐',
+          impact2_desc: '构建多智能体框架识别交互中被抑制的情绪与情感失调，让 AI 更真实地理解人类处境。',
+          impact3_title: '普惠健康福祉',
+          impact3_desc: '将可穿戴传感与知识图谱（GULP-KG）转化为低门槛的日常健康预防与行为洞察工具。',
+          edu_phd_title: '计算机科学 博士',
+          edu_phd_sub: '西北大学',
+          edu_ms_title: '计算机科学 硕士',
+          edu_ms_sub: '西北大学',
+          edu_bs_title: '本科',
+          edu_bs_sub: '浙江师范大学',
+          section_news: '最新动态',
+          news_sub: '近期里程碑',
+          section_exp: '工业界实习经历',
+          exp_sub: 'Internships',
+          section_pubs: '代表论文',
+          view_scholar: '在 Google Scholar 查看全部',
+          filter_first_author: '仅看一作',
+          search_placeholder: '搜索论文标题、作者或会议...',
+          section_projects: '开源与工程项目',
+          view_github: '在 GitHub 查看 28 个仓库',
+          section_honors: '荣誉奖项、教学与社区服务',
+          honors_sub: 'Awards & Leadership',
+          honors_title: '荣誉与奖项',
+          service_title: '教学、领导力与服务',
+          section_beyond: '研究之外',
+          beyond_sub: '生活与随笔',
+          beyond_reading_title: '阅读与写作',
+          beyond_reading_body: '我喜欢阅读认知科学、科技与人文类书籍，并在 Medium 上记录与分享读书感悟与随笔。',
+          beyond_medium_cta: '前往 Medium 阅读笔记',
+          beyond_nature_title: '自然与探索',
+          beyond_soon_tag: '持续更新',
+          beyond_nature_body: '科研之余，我热爱大自然与探索新的地方。之后会陆续在这里补充更多旅途故事、照片与生活随笔。',
+          beyond_hint: 'Evanston · Pittsburgh · Sunnyvale',
+          footer_deploy: 'GitHub Pages 部署指南',
+          back_top: '返回顶部',
+          modal_title: '部署到 chenghong-lin-nu.github.io',
+          modal_sub: '单文件静态主页，无需任何构建工具即可上线。',
+          modal_step1: '在 GitHub 创建名为 <code class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-mono text-xs">chenghong-lin-nu.github.io</code> 的公开仓库。',
+          modal_step2: '点击下方 <strong>下载 index.html</strong>，将文件上传或 git push 到仓库根目录。',
+          modal_step3: '进入仓库 <strong>Settings → Pages</strong>，选择分支 <code class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-zinc-800 font-mono text-xs">main / (root)</code>，约 1 分钟后即可访问。',
+          btn_download_html: '下载 index.html',
+          btn_close: '关闭',
+          all_topics: '全部',
+          no_pubs: '没有符合当前筛选条件的论文。',
+          reset_filters: '重置筛选',
+          copy_bibtex: '复制 BibTeX',
+          email_copied: '已复制邮箱：' + EMAIL,
+          bibtex_copied: 'BibTeX 已复制到剪贴板',
+          downloaded_msg: '已下载 index.html，可直接上传至 GitHub Pages！',
+          lang_btn: 'EN',
+        }
+      };
+
+      const NEWS = [
+        {
+          date: '2026.10',
+          en: 'First-author paper <em>Unmasking Suppressed Emotion: A Multi-Agent Approach to Affective Dissonance</em> was published at <strong>ICMI 2026</strong>.',
+          zh: '一作论文 <em>Unmasking Suppressed Emotion: A Multi-Agent Approach to Affective Dissonance</em> 发表于 <strong>ICMI 2026</strong>。',
+        },
+        {
+          date: '2026.06',
+          en: 'Joined <strong>Google (Observability Troubleshooting Team, Pittsburgh)</strong> as a Research &amp; Engineering Intern working on self-improving dual-agent systems.',
+          zh: '加入 <strong>Google（匹兹堡，Observability Troubleshooting 团队）</strong>担任研究与工程实习生，研发自进化双智能体故障诊断框架。',
+        },
+        {
+          date: '2026.05',
+          en: '<em>CLARA: An AI-Augmented Analytics Dashboard for Collaboration Literacy</em> was accepted to <strong>AIED 2026</strong>; delivered two guest lectures in Northwestern\'s CS 349 (Machine Learning).',
+          zh: '合作论文 <em>CLARA</em> 被 <strong>AIED 2026</strong> 录用；受邀在西北大学 CS 349（机器学习）课程主讲两场专题讲座。',
+        },
+        {
+          date: '2025.11',
+          en: '<em>GULP-KG: Graphical Understanding of Lifestyle Patterns with Knowledge Graphs</em> was published by <strong>Springer Nature</strong> (AAAI 2025).',
+          zh: '一作工作 <em>GULP-KG</em> 由 <strong>Springer Nature</strong> 正式出版（AAAI 2025）。',
+        },
+        {
+          date: '2025.06',
+          en: 'Joined <strong>Google (Vids AI Team, Sunnyvale)</strong> as a Software Engineering Intern integrating Veo into AI-powered video editing pipelines.',
+          zh: '加入 <strong>Google（森尼韦尔，Vids AI 团队）</strong>担任软件工程实习生，集成 Veo 视频生成模型与智能剪辑流水线。',
+        },
+        {
+          date: '2024.10',
+          en: 'Presented <em>Self-Sustaining Wearable UV Sensor for Passive and Continuous Sun Protection</em> at <strong>IEEE BSN 2024</strong>.',
+          zh: '一作论文 <em>Self-Sustaining Wearable UV Sensor for Passive and Continuous Sun Protection</em> 发表于 <strong>IEEE BSN 2024</strong>。',
+        }
+      ];
+
+      const EXPERIENCES = [
+        {
+          company: 'Google',
+          team: 'Observability Troubleshooting Team',
+          roleEn: 'Research & Engineering Intern',
+          roleZh: '研究与工程实习生 (Research & Engineering Intern)',
+          location: 'Pittsburgh, PA',
+          period: 'Jun 2026 – Sep 2026',
+          tags: ['Google ADK', 'Gemini', 'MCP', 'Multi-Agent'],
+          bulletsEn: [
+            '<strong>Dual-Agent Framework:</strong> Architected a decoupled system on Google ADK and Gemini, pairing a learning agent with an observability agent that diagnoses live GCP incidents via Cloud Trace, Logging, BigQuery, and PromQL MCP tools (<100ms startup).',
+            '<strong>Self-Improving Skill Flywheel:</strong> Replaced manual prompt patching with a closed loop converting failure traces into generalized runbooks (<code>SKILL.md</code>), validating in a sandbox, and iteratively refining them—raising GCP benchmark pass rates from ~60% to 80–100% within 2–3 cycles.',
+            '<strong>Verification Gate:</strong> Built a hybrid autorater (deterministic syntax checks + LLM consensus) with a strict promotion gate (≥80%, zero critical failures) to prevent skill-library drift and regressions.'
+          ],
+          bulletsZh: [
+            '<strong>双智能体架构：</strong>基于 Google ADK 与 Gemini 构建解耦的双智能体系统，将学习智能体与可观测性智能体协同结合，通过 Cloud Trace、Logging、BigQuery 及 PromQL MCP 工具（启动时间 <100ms）诊断线上 GCP 故障。',
+            '<strong>自进化技能飞轮：</strong>以自动化闭环替代人工调优 Prompt，将失败轨迹提炼为通用运维手册（<code>SKILL.md</code>）并在沙盒中验证迭代，2–3 轮内将 GCP 基准通过率从 ~60% 提升至 80–100%。',
+            '<strong>验证门控机制：</strong>设计混合自动评估器（确定性语法检查 + LLM 共识评审）与严格准入门槛（≥80% 且零严重故障），防止技能库漂移与性能回退。'
+          ]
+        },
+        {
+          company: 'Google',
+          team: 'Vids AI Team',
+          roleEn: 'Software Engineering Intern',
+          roleZh: '软件工程实习生 (Software Engineering Intern)',
+          location: 'Sunnyvale, CA',
+          period: 'Jun 2025 – Sep 2025',
+          tags: ['Veo', 'Generative Video', 'AI Editing Pipeline'],
+          bulletsEn: [
+            '<strong>AI Editing Tool:</strong> Designed an AI-powered automatic editing tool to streamline creator workflows and improve content quality.',
+            '<strong>Veo Integration:</strong> Integrated the Veo video generation model to create digital avatars and sync revised audio with corresponding video segments.',
+            '<strong>Editing Pipeline:</strong> Built a new editing pipeline that improved clarity, conciseness, and cohesion while reducing repetition.'
+          ],
+          bulletsZh: [
+            '<strong>AI 自动剪辑工具：</strong>设计并实现面向创作者的 AI 自动视频剪辑工具，简化创作工作流并提升成片质量。',
+            '<strong>Veo 模型集成：</strong>将 Veo 视频生成模型集成至系统，实现数字人形象生成以及修订音频与对应视频片段的精准同步。',
+            '<strong>剪辑流水线重构：</strong>搭建全新智能剪辑流水线，显著提升视频表达的清晰度、简洁性与连贯性并减少冗余重复。'
+          ]
+        }
+      ];
+
+      const PUBLICATIONS = [
+        {
+          id: 'icmi2026',
+          venueShort: 'ICMI 2026',
+          year: 2026,
+          firstAuthor: true,
+          title: 'Unmasking Suppressed Emotion: A Multi-Agent Approach to Affective Dissonance',
+          authors: ['Chenghong Lin', 'Tochukwu Eze', 'Dawei Xie', 'Khalil J. Anderson', 'Bookyung Shin', 'Marcelo Worsley'],
+          venueFull: 'Proceedings of the 28th International Conference on Multimodal Interaction (ICMI 2026)',
+          topics: ['AI Agents', 'Multimodal AI'],
+          summaryEn: 'A multi-agent multimodal reasoning framework designed to surface affective dissonance and recognize suppressed emotions in human interaction.',
+          summaryZh: '提出面向情感失调（Affective Dissonance）的多智能体多模态推理框架，用于识别交互中被抑制的真实情绪。',
+          links: [
+            { label: 'DOI', url: 'https://doi.org/10.1145/3776574.3831132' }
+          ],
+          bibtex: `@inproceedings{lin2026unmasking,\n  title={Unmasking Suppressed Emotion: A Multi-Agent Approach to Affective Dissonance},\n  author={Lin, Chenghong and Eze, Tochukwu and Xie, Dawei and Anderson, Khalil J. and Shin, Bookyung and Worsley, Marcelo},\n  booktitle={Proceedings of the 28th International Conference on Multimodal Interaction (ICMI)},\n  year={2026},\n  doi={10.1145/3776574.3831132}\n}`
+        },
+        {
+          id: 'aied2026',
+          venueShort: 'AIED 2026',
+          year: 2026,
+          firstAuthor: false,
+          title: 'CLARA: An AI-Augmented Analytics Dashboard for Collaboration Literacy',
+          authors: ['Dawei Xie', 'Khalil Anderson', 'Tochukwu Eze', 'Chenghong Lin', 'Bookyung Shin', 'Marcelo Worsley'],
+          venueFull: '27th International Conference on Artificial Intelligence in Education (AIED 2026), Springer LNAI/LNCS, pp. 339–353',
+          topics: ['Learning Analytics', 'AI Agents'],
+          summaryEn: 'An AI-augmented analytics dashboard with artifact-grounded agentic workflows to help learners and educators assess and develop collaboration literacy.',
+          summaryZh: '结合语义制品索引与智能体工作流的 AI 增强型学习分析仪表盘，助力群体讨论中的协作素养评估与人机协同理解。',
+          links: [
+            { label: 'arXiv', url: 'https://arxiv.org/abs/2605.17259' }
+          ],
+          bibtex: `@inproceedings{xie2026clara,\n  title={CLARA: An AI-Augmented Analytics Dashboard for Collaboration Literacy},\n  author={Xie, Dawei and Anderson, Khalil and Eze, Tochukwu and Lin, Chenghong and Shin, Bookyung and Worsley, Marcelo},\n  booktitle={International Conference on Artificial Intelligence in Education (AIED)},\n  pages={339--353},\n  year={2026},\n  publisher={Springer}\n}`
+        },
+        {
+          id: 'gulpkg2025',
+          venueShort: 'Springer · AAAI 2025',
+          year: 2025,
+          firstAuthor: true,
+          title: 'GULP-KG: Graphical Understanding of Lifestyle Patterns with Knowledge Graphs',
+          authors: ['Chenghong Lin', 'Glenn Fernandes', 'Boyang Wei', 'Nabil Alshurafa'],
+          venueFull: 'Generative AI in Healthcare: Transforming Diagnostics, Treatment, and Decision-Making (Springer Nature, pp. 225–232) / AAAI 2025',
+          topics: ['Multimodal AI', 'Health & Wearables'],
+          summaryEn: 'Knowledge-graph-based representation and graphical understanding of longitudinal lifestyle patterns captured from wearable camera systems.',
+          summaryZh: '基于知识图谱对可穿戴相机采集的长期生活方式模式进行结构化表征与图谱化理解，辅助健康风险行为分析。',
+          links: [
+            { label: 'DOI', url: 'https://doi.org/10.1007/978-3-032-11999-5_17' }
+          ],
+          bibtex: `@incollection{lin2025gulpkg,\n  title={GULP-KG: Graphical Understanding of Lifestyle Patterns with Knowledge Graphs},\n  author={Lin, Chenghong and Fernandes, Glenn and Wei, Boyang and Alshurafa, Nabil},\n  booktitle={Generative AI in Healthcare: Transforming Diagnostics, Treatment, and Decision-Making},\n  pages={225--232},\n  year={2025},\n  publisher={Springer Nature},\n  doi={10.1007/978-3-032-11999-5_17}\n}`
+        },
+        {
+          id: 'bsn2024',
+          venueShort: 'IEEE BSN 2024',
+          year: 2024,
+          firstAuthor: true,
+          title: 'Self-Sustaining Wearable UV Sensor for Passive and Continuous Sun Protection',
+          authors: ['Chenghong Lin', 'Yuxin Du', 'Neel Pendse', 'Glenn Fernandes', 'Nabil Alshurafa', 'Mahdi Pedram'],
+          venueFull: '2024 IEEE 20th International Conference on Body Sensor Networks (BSN 2024), pp. 1–4',
+          topics: ['Health & Wearables'],
+          summaryEn: 'A self-sustaining wearable UV sensing system for passive, continuous monitoring that raises UV awareness and encourages sun protection habits.',
+          summaryZh: '设计自供能可穿戴紫外线传感系统，实现被动连续防晒监测，并在用户研究中有效提升防晒意识与健康习惯。',
+          links: [
+            { label: 'PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/40708770/' },
+            { label: 'DBLP', url: 'https://dblp.org/rec/conf/bsn/LinDPFAP24' }
+          ],
+          bibtex: `@inproceedings{lin2024uvsensor,\n  title={Self-Sustaining Wearable UV Sensor for Passive and Continuous Sun Protection},\n  author={Lin, Chenghong and Du, Yuxin and Pendse, Neel and Fernandes, Glenn and Alshurafa, Nabil and Pedram, Mahdi},\n  booktitle={2024 IEEE 20th International Conference on Body Sensor Networks (BSN)},\n  pages={1--4},\n  year={2024}\n}`
+        }
+      ];
+
+      const HONORS = [
+        {
+          year: '2020',
+          en: '<strong>Walter P. Murphy Fellowship</strong>, McCormick School of Engineering, Northwestern University',
+          zh: '<strong>Walter P. Murphy Fellowship</strong>，西北大学 McCormick 工程学院',
+        },
+        {
+          year: '2018',
+          en: '<strong>Academic Excellence Award</strong>, Zhejiang Normal University',
+          zh: '<strong>学业优秀奖</strong>，浙江师范大学',
+        },
+        {
+          year: '2017',
+          en: '<strong>Third Prize</strong>, China Collegiate Programming Contest (CCPC); <strong>Second Prize</strong>, Zhejiang Provincial Service Outsourcing Innovation Contest',
+          zh: '<strong>中国大学生程序设计竞赛（CCPC）三等奖</strong>；<strong>浙江省服务外包创新应用大赛二等奖</strong>',
+        },
+        {
+          year: '2015–16',
+          en: '<strong>Collegiate Programming Contests:</strong> Third Prize &amp; Best Female Team, Zhejiang Province (2016); First Prize &amp; Best Female Winner (2015)',
+          zh: '<strong>大学生程序设计竞赛：</strong>浙江省三等奖及最佳女队（2016）；一等奖及最佳女生奖（2015）',
+        },
+        {
+          year: '2014–17',
+          en: '<strong>First-Class Scholarship &amp; Dean\'s List</strong>, Zhejiang Normal University',
+          zh: '<strong>一等奖学金 &amp; 院长荣誉榜（Dean\'s List）</strong>，浙江师范大学',
+        }
+      ];
+
+      const SERVICE = [
+        {
+          period: 'Spring 2026',
+          titleEn: 'Guest Lecturer · Northwestern University',
+          titleZh: '客座讲师 · 西北大学',
+          descEn: 'Delivered two guest lectures in CS 349 (Machine Learning): <em>Probability Review</em> and <em>The Perceptron</em>.',
+          descZh: '在 CS 349（机器学习）主讲两场专题课：<em>Probability Review</em> 与 <em>The Perceptron</em>。',
+        },
+        {
+          period: 'Winter 2025',
+          titleEn: 'Teaching Assistant · Northwestern University',
+          titleZh: '助教 · 西北大学',
+          descEn: 'CS 349: Machine Learning (1 quarter); CS 348: Introduction to AI (2 quarters).',
+          descZh: '担任 CS 349 机器学习（1 学期）与 CS 348 人工智能导论（2 学期）课程助教。',
+        },
+        {
+          period: '2021 – 2022',
+          titleEn: 'Leadership Team · Graduate Women Across Northwestern (GWAN)',
+          titleZh: '领导团队 · 西北大学研究生女性组织 (GWAN)',
+          descEn: 'Organized quarterly social and wellness activities for graduate students to encourage community engagement.',
+          descZh: '每季度组织研究生社群交流与身心健康活动，促进跨学科社区互动。',
+        },
+        {
+          period: '2019',
+          titleEn: 'Campus Ambassador · Northwestern University',
+          titleZh: '校园大使 · 西北大学',
+          descEn: 'Led the campus tour team and hosted International Student Orientation for ~500 new students.',
+          descZh: '带领校园导览团队，并为约 500 名国际新生主持迎新活动。',
+        },
+        {
+          period: '2015 – 2016',
+          titleEn: 'Vice President · ACM Club, Zhejiang Normal University',
+          titleZh: '副会长 · 浙江师范大学 ACM 协会',
+          descEn: 'Organized the on-campus ICPC contest and co-led weekly programming training sessions.',
+          descZh: '组织校内 ICPC 程序设计竞赛并联合主讲每周算法训练课。',
+        }
+      ];
+
+      const TOPICS = ['all', 'AI Agents', 'Multimodal AI', 'Learning Analytics', 'Health & Wearables'];
+
+      const state = {
+        lang: 'en',
+        theme: 'light',
+        activeTopic: 'all',
+        firstAuthorOnly: false,
+        query: '',
+        openBibtex: new Set(),
+      };
+
+      try {
+        const savedTheme = localStorage.getItem('cl_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          state.theme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          state.theme = 'dark';
+        }
+        const savedLang = localStorage.getItem('cl_lang');
+        if (savedLang === 'en' || savedLang === 'zh') {
+          state.lang = savedLang;
+        }
+      } catch (e) {}
+
+      function applyTheme() {
+        document.documentElement.classList.toggle('dark', state.theme === 'dark');
+        try { localStorage.setItem('cl_theme', state.theme); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const text = document.getElementById('toastText');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.remove('toast-enter');
+        void toast.offsetWidth;
+        toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function formatAuthors(authors) {
+        return authors.map(a => a === 'Chenghong Lin'
+          ? '<strong class="font-semibold text-zinc-900 dark:text-zinc-100 underline decoration-plum-700/40 dark:decoration-plum-400/50 underline-offset-2">Chenghong Lin</strong>'
+          : a
+        ).join(', ');
+      }
+
+      function renderI18n() {
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+        const langBtn = document.getElementById('langToggle');
+        if (langBtn) langBtn.textContent = dict.lang_btn;
+        const searchInput = document.getElementById('pubSearchInput');
+        if (searchInput) searchInput.placeholder = dict.search_placeholder;
+        try { localStorage.setItem('cl_lang', state.lang); } catch (e) {}
+      }
+
+      function renderNews() {
+        const list = document.getElementById('newsList');
+        if (!list) return;
+        list.innerHTML = NEWS.map(item => `
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0 w-16">${item.date}</span>
+            <p class="text-zinc-700 dark:text-zinc-300 leading-relaxed">${state.lang === 'zh' ? item.zh : item.en}</p>
+          </li>
+        `).join('');
+      }
+
+      function renderExperience() {
+        const list = document.getElementById('experienceList');
+        if (!list) return;
+        list.innerHTML = EXPERIENCES.map(exp => {
+          const bullets = (state.lang === 'zh' ? exp.bulletsZh : exp.bulletsEn)
+            .map(b => `<li class="flex gap-2.5"><span class="text-plum-700 dark:text-plum-400 mt-1.5 w-1.5 h-1.5 rounded-full bg-plum-700/70 dark:bg-plum-400/80 shrink-0"></span><span>${b}</span></li>`)
+            .join('');
+          const tagPills = exp.tags
+            .map(t => `<span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-stone-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">${t}</span>`)
+            .join('');
+          return `
+            <article class="rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl border border-stone-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+                    ${GOOGLE_G_SVG}
+                  </div>
+                  <div>
+                    <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-50">${exp.company} <span class="font-normal text-zinc-500 dark:text-zinc-400">— ${exp.team}</span></h3>
+                    <p class="text-sm font-medium text-plum-700 dark:text-plum-200 mt-0.5">${state.lang === 'zh' ? exp.roleZh : exp.roleEn}</p>
+                  </div>
+                </div>
+                <div class="sm:text-right text-xs text-zinc-500 dark:text-zinc-400 shrink-0 pl-13 sm:pl-0">
+                  <p class="font-mono whitespace-nowrap">${exp.period}</p>
+                  <p class="mt-0.5">${exp.location}</p>
+                </div>
+              </div>
+
+              <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                ${bullets}
+              </ul>
+
+              <div class="flex flex-wrap gap-1.5 pt-1">${tagPills}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderTopicFilters() {
+        const container = document.getElementById('topicFilters');
+        if (!container) return;
+        const dict = I18N[state.lang];
+        container.innerHTML = TOPICS.map(topic => {
+          const active = state.activeTopic === topic;
+          const label = topic === 'all' ? dict.all_topics : topic;
+          const cls = active
+            ? 'bg-plum-700 dark:bg-plum-500 text-white border-plum-700 dark:border-plum-500'
+            : 'bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border-stone-200 dark:border-zinc-800 hover:border-plum-700/50 dark:hover:border-plum-500/50';
+          return `<button type="button" data-topic="${topic}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${cls}">${label}</button>`;
+        }).join('');
+      }
+
+      function renderPublications() {
+        const container = document.getElementById('pubList');
+        const badge = document.getElementById('pubCountBadge');
+        const firstBtn = document.getElementById('firstAuthorToggle');
+        if (!container) return;
+
+        if (firstBtn) {
+          firstBtn.setAttribute('aria-pressed', String(state.firstAuthorOnly));
+          firstBtn.className = state.firstAuthorOnly
+            ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-plum-700 dark:border-plum-500 bg-plum-50 dark:bg-plum-700/30 text-plum-800 dark:text-plum-200 transition-colors shrink-0'
+            : 'px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-plum-700/60 transition-colors shrink-0';
+        }
+
+        const q = state.query.trim().toLowerCase();
+        const filtered = PUBLICATIONS.filter(p => {
+          if (state.activeTopic !== 'all' && !p.topics.includes(state.activeTopic)) return false;
+          if (state.firstAuthorOnly && !p.firstAuthor) return false;
+          if (q) {
+            const hay = `${p.title} ${p.authors.join(' ')} ${p.venueFull} ${p.venueShort} ${p.topics.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (badge) badge.textContent = String(filtered.length);
+
+        const dict = I18N[state.lang];
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-stone-300 dark:border-zinc-800 p-8 text-center space-y-3">
+              <p class="text-sm text-zinc-500 dark:text-zinc-400">${dict.no_pubs}</p>
+              <button type="button" id="resetPubFiltersBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-plum-700 text-white hover:bg-plum-800 transition-colors">${dict.reset_filters}</button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(p => {
+          const isOpen = state.openBibtex.has(p.id);
+          const linksHtml = p.links.map(l => `
+            <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-200 hover:border-plum-700 dark:hover:border-plum-500 hover:text-plum-700 dark:hover:text-plum-200 transition-colors">
+              <span>${l.label}</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          `).join('');
+
+          const topicPills = p.topics.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-stone-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">${t}</span>`).join('');
+
+          return `
+            <article class="pub-card rounded-2xl border border-stone-200/90 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 p-5 sm:p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-medium bg-plum-50 dark:bg-plum-700/25 text-plum-800 dark:text-plum-200">${p.venueShort}</span>
+                  ${p.firstAuthor ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/25 text-emerald-800 dark:text-emerald-300">${state.lang === 'zh' ? '第一作者' : 'First Author'}</span>` : ''}
+                </div>
+                <div class="flex flex-wrap gap-1.5">${topicPills}</div>
+              </div>
+
+              <h3 class="text-base sm:text-[17px] font-semibold leading-snug text-zinc-900 dark:text-zinc-50">${p.title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${formatAuthors(p.authors)}</p>
+              <p class="text-xs italic text-zinc-500 dark:text-zinc-500">${p.venueFull}</p>
+              <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${state.lang === 'zh' ? p.summaryZh : p.summaryEn}</p>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                ${linksHtml}
+                <button type="button" data-bib-toggle="${p.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-200 hover:border-plum-700 dark:hover:border-plum-500 transition-colors">
+                  <i data-lucide="quote" class="w-3 h-3"></i>
+                  <span>BibTeX</span>
+                </button>
+              </div>
+
+              ${isOpen ? `
+                <div class="mt-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-stone-50 dark:bg-[#0B0D12] p-3.5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">BibTeX</span>
+                    <button type="button" data-bib-copy="${p.id}" class="inline-flex items-center gap-1 text-xs font-medium text-plum-700 dark:text-plum-200 hover:underline">
+                      <i data-lucide="copy" class="w-3 h-3"></i>
+                      <span>${dict.copy_bibtex}</span>
+                    </button>
+                  </div>
+                  <pre class="text-xs font-mono text-zinc-700 dark:text-zinc-300 overflow-x-auto leading-relaxed">${p.bibtex.replace(/</g, '&lt;')}</pre>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderHonorsAndService() {
+        const honorsList = document.getElementById('honorsList');
+        if (honorsList) {
+          honorsList.innerHTML = HONORS.map(h => `
+            <li class="flex items-baseline gap-3">
+              <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 shrink-0 w-14">${h.year}</span>
+              <span class="text-zinc-700 dark:text-zinc-300">${state.lang === 'zh' ? h.zh : h.en}</span>
+            </li>
+          `).join('');
+        }
+
+        const serviceList = document.getElementById('serviceList');
+        if (serviceList) {
+          serviceList.innerHTML = SERVICE.map(s => `
+            <li class="space-y-0.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-semibold text-zinc-900 dark:text-zinc-100">${state.lang === 'zh' ? s.titleZh : s.titleEn}</span>
+                <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 whitespace-nowrap shrink-0">${s.period}</span>
+              </div>
+              <p class="text-zinc-600 dark:text-zinc-400">${state.lang === 'zh' ? s.descZh : s.descEn}</p>
+            </li>
+          `).join('');
+        }
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderI18n();
+        renderNews();
+        renderExperience();
+        renderTopicFilters();
+        renderPublications();
+        renderHonorsAndService();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Event Listeners
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+      });
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'zh' : 'en';
+        renderAll();
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyText(EMAIL, I18N[state.lang].email_copied);
+      });
+
+      document.getElementById('topicFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-topic]');
+        if (!btn) return;
+        state.activeTopic = btn.getAttribute('data-topic');
+        renderTopicFilters();
+        renderPublications();
+      });
+
+      document.querySelectorAll('.topic-jump').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const topic = btn.getAttribute('data-jump-topic');
+          if (!topic) return;
+          state.activeTopic = topic;
+          state.firstAuthorOnly = false;
+          state.query = '';
+          const searchInput = document.getElementById('pubSearchInput');
+          if (searchInput) searchInput.value = '';
+          renderTopicFilters();
+          renderPublications();
+          const pubSection = document.getElementById('publications');
+          if (pubSection) pubSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('firstAuthorToggle').addEventListener('click', () => {
+        state.firstAuthorOnly = !state.firstAuthorOnly;
+        renderPublications();
+      });
+
+      document.getElementById('pubSearchInput').addEventListener('input', (e) => {
+        state.query = e.target.value;
+        renderPublications();
+      });
+
+      document.getElementById('pubList').addEventListener('click', (e) => {
+        const resetBtn = e.target.closest('#resetPubFiltersBtn');
+        if (resetBtn) {
+          state.activeTopic = 'all';
+          state.firstAuthorOnly = false;
+          state.query = '';
+          const searchInput = document.getElementById('pubSearchInput');
+          if (searchInput) searchInput.value = '';
+          renderTopicFilters();
+          renderPublications();
+          return;
+        }
+        const toggleBtn = e.target.closest('button[data-bib-toggle]');
+        if (toggleBtn) {
+          const id = toggleBtn.getAttribute('data-bib-toggle');
+          if (state.openBibtex.has(id)) state.openBibtex.delete(id);
+          else state.openBibtex.add(id);
+          renderPublications();
+          return;
+        }
+        const copyBtn = e.target.closest('button[data-bib-copy]');
+        if (copyBtn) {
+          const id = copyBtn.getAttribute('data-bib-copy');
+          const pub = PUBLICATIONS.find(p => p.id === id);
+          if (pub) copyText(pub.bibtex, I18N[state.lang].bibtex_copied);
+        }
+      });
+
+      const avatarImg = document.getElementById('avatarImg');
+      const avatarFallback = document.getElementById('avatarFallback');
+      if (avatarImg && avatarFallback) {
+        avatarImg.addEventListener('error', () => {
+          avatarImg.classList.add('hidden');
+          avatarFallback.classList.remove('hidden');
+        });
+      }
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      if (mobileMenuBtn && mobileNav) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileNav.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
